@@ -13,6 +13,11 @@ As a result you should have a directory named YOUR_PROJECT_NAME which contains:
     
 You will use the first two files in this part.
 
+**For direct MTurk layouts without HITApp:** Before pasting the generated HTML, replace the two
+`../assets/` references with absolute HTTPS URLs for your hosted Bootstrap 3.3.7 CSS and JavaScript.
+Add a script tag for your hosted jQuery (for example, 3.7.1) before the Bootstrap script.
+Use the project HTML with its batch placeholders intact, not a `_row-*.html` preview.
+
 
 ## Create the test
 1. Create [an account on AMT](https://requester.mturk.com/create/projects/new)
