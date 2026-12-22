@@ -66,15 +66,16 @@ def replace_placeholders(template, row):
 
 def replace_with_public_urls(html_content):
     """
-    Replace known non-public asset URLs with publicly accessible CDN equivalents.
-    URLs that are already publicly accessible or not in the known map are left unchanged.
+    Use public CDN assets for both current and legacy HIT templates.
 
     :param html_content: The HTML string to scan.
     :return: The HTML string with non-public URLs replaced by public CDN equivalents.
     """
     for filename, cdn_url in PUBLIC_CDN_MAP.items():
+        asset = re.escape(filename)
         pattern = re.compile(
-            r'https?://p910\.planetstat\.net/api/static/assets/' + re.escape(filename),
+            rf'https?://p910\.planetstat\.net/api/static/assets/{asset}|'
+            rf"""(?<=["'])\.\./assets/{asset}(?=["'])""",
             re.IGNORECASE,
         )
         if pattern.search(html_content):
