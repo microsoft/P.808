@@ -30,7 +30,7 @@ def preview_html(monkeypatch):
 @pytest.mark.parametrize("path", sorted(TEMPLATES.glob("*.html")), ids=lambda path: path.name)
 def test_hitapp_and_preview_assets(path, preview_html):
     """
-    Check that only standalone previews supply jQuery and load it before Bootstrap.
+    Check that HITs and standalone previews both load jQuery before Bootstrap.
 
     :param path: HIT template, including the standalone qualification task.
     :param preview_html: Preview module.
@@ -38,7 +38,7 @@ def test_hitapp_and_preview_assets(path, preview_html):
     """
     html = path.read_text(encoding="utf-8")
     scripts = r"""<script\b[^>]*\ssrc=["']([^"']+)["']"""
-    assert re.findall(scripts, html) == ["../assets/bootstrap.min.js"]
+    assert re.findall(scripts, html) == ["../assets/jquery.min.js", "../assets/bootstrap.min.js"]
     assert 'href="../assets/bootstrap.min.css"' in html
 
     cdn = preview_html.PUBLIC_CDN_MAP

@@ -67,21 +67,10 @@ def replace_placeholders(template, row):
 def replace_with_public_urls(html_content):
     """
     Use public CDN assets for both current and legacy HIT templates.
-    Standalone previews need the jQuery script normally supplied by the HITApp frame.
 
     :param html_content: The HTML string to scan.
     :return: The HTML string with non-public URLs replaced by public CDN equivalents.
     """
-    jquery = r"""<script\b[^>]*\ssrc\s*=\s*["'][^"']*\bjquery(?:\.min)?\.js(?:[?#][^"']*)?["']"""
-    if not re.search(jquery, html_content, re.IGNORECASE):
-        html_content = re.sub(
-            r"""<script\b[^>]*\ssrc\s*=\s*["']\.\./assets/bootstrap\.min\.js["']""",
-            f'<script src="{PUBLIC_CDN_MAP["jquery.min.js"]}"></script>\n    ' + r'\g<0>',
-            html_content,
-            count=1,
-            flags=re.IGNORECASE,
-        )
-
     for filename, cdn_url in PUBLIC_CDN_MAP.items():
         asset = re.escape(filename)
         pattern = re.compile(

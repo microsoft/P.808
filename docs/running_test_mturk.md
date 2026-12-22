@@ -13,9 +13,9 @@ As a result you should have a directory named YOUR_PROJECT_NAME which contains:
     
 You will use the first two files in this part.
 
-**For direct MTurk layouts without HITApp:** Before pasting the generated HTML, replace the two
-`../assets/` references with absolute HTTPS URLs for your hosted Bootstrap 3.3.7 CSS and JavaScript.
-Add a script tag for your hosted jQuery (for example, 3.7.1) before the Bootstrap script.
+**For direct MTurk layouts without HITApp:** Before pasting the generated HTML, replace the three
+`../assets/` references with absolute HTTPS URLs for your hosted jQuery and Bootstrap 3.3.7 CSS and JavaScript.
+Keep the jQuery script before the Bootstrap script.
 Use the project HTML with its batch placeholders intact, not a `_row-*.html` preview.
 
 

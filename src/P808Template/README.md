@@ -3,9 +3,9 @@ Templates for ACR, DCR, and CCR methods to be used in Amazon Mechanical Turk pla
 The ACR implementation is based on the ITU-T P.808 Recommendation and implementation of DCR and CCR are based on 
 ITU-T P.800 Recommendation adapted to the crowdsourcing approach.
 
-The HITApp server frame loads jQuery. Each template loads Bootstrap CSS and JavaScript from `../assets/` on the same server.
+Each template loads jQuery and Bootstrap from `../assets/` on the same server, with jQuery before Bootstrap.
 Upload the generated project HTML, not a `_row-*.html` [local preview](../../docs/preview_html.md).
-Previews load jQuery and Bootstrap from a public CDN because they run without the frame.
+Previews load jQuery and Bootstrap from a public CDN instead.
 For direct publishing without HITApp, see the [MTurk instructions](../../docs/running_test_mturk.md).
 
 
